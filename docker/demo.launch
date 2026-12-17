@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- Headless demo: upstream config + scavenger_hunt_node pointed at the local mock website. -->
+<launch>
+  <arg name="domain" default="http://127.0.0.1:8765"/>
+  <arg name="scratch_path"/>  <!-- directory for the JPEG written before upload (required) -->
+
+  <!-- Upstream parameters (topics, service names) -->
+  <rosparam command="load" file="$(find scavenger_hunt)/config/scavenger_hunt.yaml"/>
+  <!-- Demo overrides: no start-up login (the demo logs in through the login topic), local website -->
+  <param name="scavenger_hunt/login/email" value=""/>
+  <param name="scavenger_hunt/login/password" value=""/>
+  <param name="scavenger_hunt/website/domain" value="$(arg domain)"/>
+  <param name="scavenger_hunt/scratch_path" value="$(arg scratch_path)"/>
+
+  <node name="scavenger_hunt_node" pkg="scavenger_hunt" type="scavenger_hunt_node" output="screen"/>
+</launch>
